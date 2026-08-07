@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        health-check-path: /actuator/health
+        health-check-interval: 10s
+        instance-id: ${spring.application.name}:${random.value}
+    gateway:
+      routes:
+        - id: course-service-route
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**, /courses/**
+
+        - id: enrollment-service-route
+          uri: lb://enrollment-service
+          predicates:
+            - Path=/api/enrollments/**, /enrollments/**
+
+        - id: progress-service-route
+          uri: lb://progress-service
+          predicates:
+            - Path=/api/progress/**, /progress/**
+
+        - id: assessment-service-route
+          uri: lb://assessment-service
+          predicates:
+            - Path=/api/assessments/**, /assessments/**
+
+        - id: certification-service-route
+          uri: lb://certification-service
+          predicates:
+            - Path=/api/certificates/**, /certificates/**
+
+        - id: instructor-summary-route
+          uri: lb://enrollment-service
+          predicates:
+            - Path=/api/instructors/**
